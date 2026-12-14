@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Catálogo de tecnologias da TechCatalog. Explore tecnologias, filtre por categoria, nível e tipo.">
+    <title>Catálogo de Tecnologias | TechCatalog</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <header>
+        <div class="container">
+            <div class="nav">
+                <a href="index.html" class="logo">marreiros.dev TechCatalog<span class="dot" aria-hidden="true"></span></a>
+                <div class="nav-links" id="navLinks">
+                    <a href="index.html" class="nav-link">Início</a>
+                    <a href="catalogo.html" class="nav-link active">Tecnologias</a>
+                    <a href="categorias.html" class="nav-link">Categorias</a>
+                    <a href="cursos.html" class="nav-link">Cursos</a>
+                    <a href="projetos.html" class="nav-link">Projetos</a>
+                    <a href="contato.html" class="nav-link">Contato</a>
+                </div>
+                <div class="search-wrap" id="searchWrap">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" class="search-input" id="searchInput" placeholder="Pesquisar tecnologias e cursos...">
+                </div>
+                <a href="contato.html" class="btn btn-whatsapp btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 1.17 4.31L8.63 13a7 7 0 0 0-1.76 2.51l-1.58 1.58a2 2 0 0 0-.5 1.37c0 .24.07.47.15.7A2 2 0 0 1 6.69 19h15.14a2 2 0 0 1 2-1.72v-3a2 2 0 0 1 1.17-2"/></svg>WhatsApp</a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+            </div>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="container">
+                <a href="index.html" class="nav-link">Início</a>
+                <a href="catalogo.html" class="nav-link active">Tecnologias</a>
+                <a href="categorias.html" class="nav-link">Categorias</a>
+                <a href="cursos.html" class="nav-link">Cursos</a>
+                <a href="projetos.html" class="nav-link">Projetos</a>
+                <a href="contato.html" class="nav-link">Contato</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="breadcrumbs">
+                <a href="index.html">Início</a> <span>›</span> <span>Catálogo de tecnologias</span>
+            </div>
+            <div class="section-title" style="text-align:left;margin-bottom:1.5rem;">
+                <span class="kicker">Catálogo</span>
+                <h2 id="catalogoTitulo">Tecnologias e cursos</h2>
+            </div>
+
+            <div class="ordem" id="ordemBox" style="display:none;">
+                <label for="selectOrdem">Ordenar por:</label>
+                <select id="selectOrdem">
+                    <option value="alfabetica">Alfabética (A-Z)</option>
+                    <option value="categoria">Categoria</option>
+                    <option value="nivel">Nível</option>
+                </select>
+            </div>
+
+            <div class="filtros" id="filtrosBox" style="display:none;">
+                <button type="button" class="filtro filtro-categoria" data-tipo="categoria" data-valor="">Todas categorias</button>
+                <button type="button" class="filtro filtro-tipo" data-tipo="tipo" data-valor="tecnologia">Tecnologias</button>
+                <button type="button" class="filtro filtro-tipo" data-tipo="tipo" data-valor="curso">Cursos</button>
+                <button type="button" class="filtro filtro-nivel" data-tipo="nivel" data-valor="iniciante">Iniciante</button>
+                <button type="button" class="filtro filtro-nivel" data-tipo="nivel" data-valor="intermediario">Intermediário</button>
+                <button type="button" class="filtro filtro-nivel" data-tipo="nivel" data-valor="avancado">Avançado</button>
+                <button type="button" class="filtro filtro-limpar" id="btnLimparFiltros" style="display:none;">Limpar filtros ✕</button>
+            </div>
+
+            <div class="result-info" id="resultInfo"></div>
+
+            <div class="grid" id="resultadosGrid"></div>
+            <div class="vazio" id="vazioBox" style="display:none;">
+                <h3>Nenhum resultado encontrado</h3>
+                <p>Tente ajustar a pesquisa ou remover alguns filtros.</p>
+                <button type="button" class="btn btn-outline mt-2" id="btnLimparTudo">Limpar tudo</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>marreiros.dev TechCatalog</h4>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="catalogo.html">Catálogo de tecnologias</a></li>
+                        <li><a href="cursos.html">Catálogo de cursos</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Fale conosco</h4>
+                    <ul>
+                        <li><a href="contato.html">Página de contato</a></li>
+                        <li><a href="#" class="whatsapp-link" onclick="event.preventDefault(); TC_APP.whatsappLink('Olá! Acessei o catálogo marreiros.dev TechCatalog e gostaria de receber mais informações.'); return false;">Contato pelo WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>© <span id="ano"></span> marreiros.dev TechCatalog.</div>
+                <div>
+                    <a href="#" class="whatsapp-footer" onclick="event.preventDefault(); TC_APP.whatsappLink('Olá! Acessei o catálogo marreiros.dev TechCatalog e gostaria de receber mais informações.'); return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 1.17 4.31L8.63 13a7 7 0 0 0-1.76 2.51l-1.58 1.58a2 2 0 0 0-.5 1.37c0 .24.07.47.15.7A2 2 0 0 1 6.69 19h15.14a2 2 0 0 1 2-1.72v-3a2 2 0 0 1 1.17-2"/></svg>WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        (function () {
+            const { $, $$, icon, buscar, filtrar, ordenar, whatsappLink } = window.TC_APP;
+
+            const ano = document.getElementById('ano');
+            if (ano) ano.textContent = new Date().getFullYear();
+
+            // Menu mobile
+            const btn = $('#mobileMenuBtn');
+            const menu = $('#mobileMenu');
+            if (btn && menu) {
+                btn.addEventListener('click', () => {
+                    const open = menu.classList.toggle('open');
+                    btn.setAttribute('aria-expanded', open);
+                });
+                $$('.mobile-menu .nav-link').forEach((a) => {
+                    a.addEventListener('click', () => {
+                        menu.classList.remove('open');
+                        btn.setAttribute('aria-expanded', 'false');
+                    });
+                });
+            }
+
+            // Parâmetros iniciais da URL
+            const params = new URLSearchParams(location.search);
+            const buscaInicial = params.get('busca') || '';
+
+            // Estado dos filtros
+            let estado = {
+                busca: buscaInicial,
+                tipo: null,        // 'tecnologia' | 'curso' | null
+                categoria: null,   // id da categoria | null
+                nivel: null,       // 'iniciante' | 'intermediario' | 'avancado' | null
+                ordem: 'alfabetica',
+            };
+
+            const searchInput = $('#searchInput');
+            if (searchInput) {
+                searchInput.value = buscaInicial;
+            }
+
+            const ordemBox = $('#ordemBox');
+            const filtrosBox = $('#filtrosBox');
+            const btnLimpar = $('#btnLimparFiltros');
+            const btnLimparTudo = $('#btnLimparTudo');
+            const resultInfo = $('#resultInfo');
+            const resultadosGrid = $('#resultadosGrid');
+            const vazioBox = $('#vazioBox');
+            const catalogoTitulo = $('#catalogoTitulo');
+
+            // Obter opções de filtro disponíveis dinamicamente
+            function obterOpcoesFiltro(itens) {
+                const categorias = {};
+                const niveis = {};
+                itens.forEach((it) => {
+                    if (it.categoria) categorias[it.categoria] = true;
+                    if (it.nivel) niveis[it.nivel] = true;
+                });
+                return { categorias: Object.keys(categorias), niveis: Object.keys(niveis) };
+            }
+
+            function nomeCategoria(id) {
+                const cat = (window.TC_DATA.categorias || []).find((c) => c.id === id);
+                return cat ? cat.nome : id;
+            }
+
+            function renderFiltros(itens) {
+                filtrosBox.innerHTML = '';
+                const { categorias, niveis } = obterOpcoesFiltro(itens);
+
+                // Tipo
+                filtrosBox.appendChild(criarFiltroChip('tipo', 'tecnologia', 'Tecnologias', estado.tipo === 'tecnologia'));
+                filtrosBox.appendChild(criarFiltroChip('tipo', 'curso', 'Cursos', estado.tipo === 'curso'));
+
+                // Categorias
+                categorias.forEach((cid) => {
+                    filtrosBox.appendChild(criarFiltroChip('categoria', cid, nomeCategoria(cid), estado.categoria === cid));
+                });
+
+                // Níveis
+                ['iniciante', 'intermediario', 'avancado'].forEach((niv) => {
+                    if (niveis[niv]) {
+                        filtrosBox.appendChild(criarFiltroChip('nivel', niv, niv.charAt(0).toUpperCase() + niv.slice(1), estado.nivel === niv));
+                    }
+                });
+
+                // Limpar filtros
+                const temFiltro = estado.tipo || estado.categoria || estado.nivel;
+                btnLimpar.style.display = temFiltro ? 'inline-block' : 'none';
+                btnLimpar.textContent = temFiltro ? 'Limpar filtros ✕' : 'Limpar filtros';
+            }
+
+            function criarFiltroChip(tipo, valor, label, ativo) {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = `filtro ${tipo}-filtro ${ativo ? 'active' : ''}`;
+                b.dataset.tipo = tipo;
+                b.dataset.valor = valor;
+                b.textContent = label;
+                b.addEventListener('click', () => aplicarFiltro(tipo, valor, ativo));
+                return b;
+            }
+
+            function aplicarFiltro(tipo, valor, estavaAtivo) {
+                if (estavaAtivo) {
+                    // desativa
+                    if (tipo === 'tipo') estado.tipo = null;
+                    else if (tipo === 'categoria') estado.categoria = null;
+                    else if (tipo === 'nivel') estado.nivel = null;
+                } else {
+                    // ativa: desativa outros do mesmo grupo
+                    if (tipo === 'tipo') {
+                        estado.tipo = valor;
+                    } else if (tipo === 'categoria') {
+                        estado.categoria = valor;
+                        estado.tipo = null; // categoria implica tipo específico
+                    } else if (tipo === 'nivel') {
+                        estado.nivel = valor;
+                    }
+                }
+                render();
+            }
+
+            function limparFiltros() {
+                estado = { busca: estado.busca, tipo: null, categoria: null, nivel: null, ordem: 'alfabetica' };
+                if (searchInput) searchInput.value = estado.busca;
+                render();
+            }
+
+            function render() {
+                const itens = buscar(estado.busca, estado.tipo);
+                const filtrados = filtrar(itens, {
+                    categoria: estado.categoria,
+                    nivel: estado.nivel,
+                    tipo: estado.tipo,
+                });
+                const ordenados = ordenar(filtrados, estado.ordem);
+
+                // Títulos e info
+                let subtitulo = 'Tecnologias e cursos';
+                if (estado.categoria) subtitulo = nomeCategoria(estado.categoria);
+                else if (estado.tipo === 'tecnologia') subtitulo = 'Tecnologias';
+                else if (estado.tipo === 'curso') subtitulo = 'Cursos';
+                if (catalogoTitulo) catalogoTitulo.textContent = subtitulo;
+
+                if (resultInfo) {
+                    resultInfo.textContent = `${ordenados.length} resultado${ordenados.length !== 1 ? 's' : ''} encontrado${ordenados.length !== 1 ? 's' : ''}`;
+                }
+
+                ordemBox.style.display = ordenados.length > 0 ? 'flex' : 'none';
+                filtrosBox.style.display = 'flex';
+                renderFiltros(itens);
+
+                if (resultadosGrid) {
+                    resultadosGrid.innerHTML = '';
+                    if (ordenados.length === 0) {
+                        vazioBox.style.display = 'block';
+                        resultadosGrid.style.display = 'none';
+                    } else {
+                        vazioBox.style.display = 'none';
+                        resultadosGrid.style.display = 'grid';
+                        ordenados.forEach((it) => {
+                            const card = document.createElement('div');
+                            card.className = 'card';
+                            const tipoLabel = it.tipo === 'curso' ? 'Curso' : 'Tecnologia';
+                            const linkDestino = it.tipo === 'curso' ? `curso.html?id=${it.id}` : `tecnologia.html?id=${it.id}`;
+                            const btnTexto = it.tipo === 'curso' ? 'Ver curso' : 'Explorar tecnologia';
+                            card.innerHTML = `
+                                <div class="card-body">
+                                    <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem;">
+                                        <span style="width:28px;height:28px;border-radius:8px;background:rgba(34,211,238,0.1);border:1px solid rgba(34,211,238,0.2);display:inline-flex;align-items:center;justify-content:center;color:var(--accent);font-size:1rem;">${icon(it.icone)}</span>
+                                        <span class="card-cat" style="margin-left:auto">${it.categoria ? nomeCategoria(it.categoria) : ''}</span>
+                                    </div>
+                                    <h3>${it.nome}</h3>
+                                    <p>${it.resumo || it.descricao || ''}</p>
+                                    <div class="card-meta">
+                                        <span class="card-level">${it.nivel ? it.nivel.charAt(0).toUpperCase() + it.nivel.slice(1) : ''}</span>
+                                        <span class="card-cat">${tipoLabel}</span>
+                                    </div>
+                                </div>
+                                <div class="card-actions">
+                                    <a href="${linkDestino}" class="btn btn-primary btn-sm btn-full">${btnTexto}</a>
+                                    <a href="#" class="btn btn-whatsapp btn-sm btn-full" onclick="event.preventDefault(); TC_APP.whatsappLink('Olá! Tenho interesse na ${tipoLabel.toLowerCase()} de ${it.nome} do catálogo marreiros.dev TechCatalog.'); return false;">WhatsApp</a>
+                                </div>
+                            `;
+                            resultadosGrid.appendChild(card);
+                        });
+                    }
+                }
+            }
+
+            // Busca
+            if (searchInput) {
+                searchInput.addEventListener('input', () => {
+                    estado.busca = searchInput.value.trim();
+                    render();
+                });
+                searchInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') searchInput.blur();
+                });
+            }
+
+            if (btnLimpar) btnLimpar.addEventListener('click', limparFiltros);
+            if (btnLimparTudo) btnLimparTudo.addEventListener('click', () => {
+                estado = { busca: '', tipo: null, categoria: null, nivel: null, ordem: 'alfabetica' };
+                if (searchInput) searchInput.value = '';
+                render();
+            });
+
+            const selectOrdem = $('#selectOrdem');
+            if (selectOrdem) {
+                selectOrdem.value = estado.ordem;
+                selectOrdem.addEventListener('change', () => {
+                    estado.ordem = selectOrdem.value;
+                    render();
+                });
+            }
+
+            render();
+        })();
+    </script>
+</body>
+</html>

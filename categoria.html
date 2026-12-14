@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tecnologias de uma categoria da TechCatalog.">
+    <title>Categoria | TechCatalog</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <header>
+        <div class="container">
+            <div class="nav">
+                <a href="index.html" class="logo">marreiros.dev TechCatalog<span class="dot" aria-hidden="true"></span></a>
+                <div class="nav-links" id="navLinks">
+                    <a href="index.html" class="nav-link">Início</a>
+                    <a href="catalogo.html" class="nav-link">Tecnologias</a>
+                    <a href="categorias.html" class="nav-link active">Categorias</a>
+                    <a href="cursos.html" class="nav-link">Cursos</a>
+                    <a href="projetos.html" class="nav-link">Projetos</a>
+                    <a href="contato.html" class="nav-link">Contato</a>
+                </div>
+                <div class="search-wrap" id="searchWrap">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" class="search-input" id="searchInput" placeholder="Pesquisar tecnologias e cursos...">
+                </div>
+                <a href="contato.html" class="btn btn-whatsapp btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 1.17 4.31L8.63 13a7 7 0 0 0-1.76 2.51l-1.58 1.58a2 2 0 0 0-.5 1.37c0 .24.07.47.15.7A2 2 0 0 1 6.69 19h15.14a2 2 0 0 1 2-1.72v-3a2 2 0 0 1 1.17-2"/></svg>WhatsApp</a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+            </div>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="container">
+                <a href="index.html" class="nav-link">Início</a>
+                <a href="catalogo.html" class="nav-link">Tecnologias</a>
+                <a href="categorias.html" class="nav-link active">Categorias</a>
+                <a href="cursos.html" class="nav-link">Cursos</a>
+                <a href="projetos.html" class="nav-link">Projetos</a>
+                <a href="contato.html" class="nav-link">Contato</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="breadcrumbs">
+                <a href="index.html">Início</a> <span>›</span>
+                <a href="categorias.html">Categorias</a> <span>›</span>
+                <span id="categoriaNome">Categoria</span>
+            </div>
+            <div class="section-title">
+                <span class="kicker">Categoria</span>
+                <h2 id="categoriaTitulo">Tecnologias</h2>
+                <p id="categoriaDescricao"></p>
+            </div>
+            <div class="grid" id="categoriaGrid"></div>
+            <div class="vazio" id="vazioBox" style="display:none;">
+                <h3>Nenhuma tecnologia nesta categoria</h3>
+                <p>Esta categoria ainda não possui tecnologias cadastradas.</p>
+                <a href="categorias.html" class="btn btn-outline mt-2">Ver categorias</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>marreiros.dev TechCatalog</h4>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="catalogo.html">Catálogo de tecnologias</a></li>
+                        <li><a href="cursos.html">Catálogo de cursos</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Fale conosco</h4>
+                    <ul>
+                        <li><a href="contato.html">Página de contato</a></li>
+                        <li><a href="#" class="whatsapp-link" onclick="event.preventDefault(); TC_APP.whatsappLink('Olá! Acessei o catálogo marreiros.dev TechCatalog e gostaria de receber mais informações.'); return false;">Contato pelo WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>© <span id="ano"></span> marreiros.dev TechCatalog.</div>
+                <div>
+                    <a href="#" class="whatsapp-footer" onclick="event.preventDefault(); TC_APP.whatsappLink('Olá! Acessei o catálogo marreiros.dev TechCatalog e gostaria de receber mais informações.'); return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 1.17 4.31L8.63 13a7 7 0 0 0-1.76 2.51l-1.58 1.58a2 2 0 0 0-.5 1.37c0 .24.07.47.15.7A2 2 0 0 1 6.69 19h15.14a2 2 0 0 1 2-1.72v-3a2 2 0 0 1 1.17-2"/></svg>WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        (function () {
+            const { $, $$, icon, whatsappLink } = window.TC_APP;
+
+            const ano = document.getElementById('ano');
+            if (ano) ano.textContent = new Date().getFullYear();
+
+            // Menu mobile
+            const btn = $('#mobileMenuBtn');
+            const menu = $('#mobileMenu');
+            if (btn && menu) {
+                btn.addEventListener('click', () => {
+                    const open = menu.classList.toggle('open');
+                    btn.setAttribute('aria-expanded', open);
+                });
+                $$('.mobile-menu .nav-link').forEach((a) => {
+                    a.addEventListener('click', () => {
+                        menu.classList.remove('open');
+                        btn.setAttribute('aria-expanded', 'false');
+                    });
+                });
+            }
+
+            const params = new URLSearchParams(location.search);
+            const catId = params.get('id');
+
+            const categoriaNome = $('#categoriaNome');
+            const categoriaTitulo = $('#categoriaTitulo');
+            const categoriaDescricao = $('#categoriaDescricao');
+            const grid = $('#categoriaGrid');
+            const vazioBox = $('#vazioBox');
+
+            const cat = (window.TC_DATA.categorias || []).find((c) => c.id === catId);
+            if (!cat) {
+                if (categoriaTitulo) categoriaTitulo.textContent = 'Categoria não encontrada';
+                if (categoriaNome) categoriaNome.textContent = 'Categoria não encontrada';
+                vazioBox.style.display = 'block';
+                grid.style.display = 'none';
+            } else {
+                if (categoriaTitulo) categoriaTitulo.textContent = cat.nome;
+                if (categoriaNome) categoriaNome.textContent = cat.nome;
+                if (categoriaDescricao) categoriaDescricao.textContent = cat.descricao;
+
+                const techs = (window.TC_DATA.tecnologias || []).filter((t) => t.categoria === catId);
+                if (techs.length === 0) {
+                    vazioBox.style.display = 'block';
+                    grid.style.display = 'none';
+                } else {
+                    techs.forEach((tech) => {
+                        const card = document.createElement('div');
+                        card.className = 'card';
+                        card.innerHTML = `
+                            <div class="card-body">
+                                <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem;">
+                                    <span style="width:28px;height:28px;border-radius:8px;background:rgba(34,211,238,0.1);border:1px solid rgba(34,211,238,0.2);display:inline-flex;align-items:center;justify-content:center;color:var(--accent);font-size:1rem;">${icon(tech.icone)}</span>
+                                    <span class="card-cat" style="margin-left:auto">${cat.nome}</span>
+                                </div>
+                                <h3>${tech.nome}</h3>
+                                <p>${tech.resumo}</p>
+                                <div class="card-meta">
+                                    <span class="card-level">${tech.nivel.charAt(0).toUpperCase() + tech.nivel.slice(1)}</span>
+                                </div>
+                            </div>
+                            <div class="card-actions">
+                                <a href="tecnologia.html?id=${tech.id}" class="btn btn-primary btn-sm btn-full">Explorar tecnologia</a>
+                                <a href="#" class="btn btn-whatsapp btn-sm btn-full" onclick="event.preventDefault(); TC_APP.whatsappLink('Olá! Tenho interesse na tecnologia ${tech.nome} do catálogo marreiros.dev TechCatalog.'); return false;">WhatsApp</a>
+                            </div>
+                        `;
+                        grid.appendChild(card);
+                    });
+                }
+            }
+
+            // Pesquisa (abre catálogo com termo)
+            const searchInput = $('#searchInput');
+            if (searchInput) {
+                searchInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        const termo = searchInput.value.trim();
+                        if (termo) location.href = `catalogo.html?busca=${encodeURIComponent(termo)}`;
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

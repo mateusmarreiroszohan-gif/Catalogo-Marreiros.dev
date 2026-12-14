@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contato da TechCatalog. Fale conosco pelo WhatsApp ou formulário para saber mais sobre tecnologias e cursos.">
+    <title>Contato | TechCatalog</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <header>
+        <div class="container">
+            <div class="nav">
+                <a href="index.html" class="logo">marreiros.dev TechCatalog<span class="dot" aria-hidden="true"></span></a>
+                <div class="nav-links" id="navLinks">
+                    <a href="index.html" class="nav-link">Início</a>
+                    <a href="catalogo.html" class="nav-link">Tecnologias</a>
+                    <a href="categorias.html" class="nav-link">Categorias</a>
+                    <a href="cursos.html" class="nav-link">Cursos</a>
+                    <a href="projetos.html" class="nav-link">Projetos</a>
+                    <a href="contato.html" class="nav-link active">Contato</a>
+                </div>
+                <div class="search-wrap" id="searchWrap">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" class="search-input" id="searchInput" placeholder="Pesquisar tecnologias e cursos...">
+                </div>
+                <a href="#" class="btn btn-whatsapp btn-sm" id="btnWhatsHeader"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 1.17 4.31L8.63 13a7 7 0 0 0-1.76 2.51l-1.58 1.58a2 2 0 0 0-.5 1.37c0 .24.07.47.15.7A2 2 0 0 1 6.69 19h15.14a2 2 0 0 1 2-1.72v-3a2 2 0 0 1 1.17-2"/></svg>WhatsApp</a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+            </div>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="container">
+                <a href="index.html" class="nav-link">Início</a>
+                <a href="catalogo.html" class="nav-link">Tecnologias</a>
+                <a href="categorias.html" class="nav-link">Categorias</a>
+                <a href="cursos.html" class="nav-link">Cursos</a>
+                <a href="projetos.html" class="nav-link">Projetos</a>
+                <a href="contato.html" class="nav-link active">Contato</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="breadcrumbs">
+                <a href="index.html">Início</a> <span>›</span> <span>Contato</span>
+            </div>
+            <div class="section-title">
+                <span class="kicker">Fale conosco</span>
+                <h2>Entre em contato</h2>
+                <p>Tem interesse em alguma tecnologia ou curso? Mande uma mensagem pelo WhatsApp ou preencha o formulário abaixo.</p>
+            </div>
+
+            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));">
+                <div class="card">
+                    <div class="card-body" style="text-align:center;">
+                        <h3 style="text-align:center;">WhatsApp</h3>
+                        <p style="color:var(--text-dim);margin-bottom:1.5rem;">Converse diretamente com a gente. Informe a tecnologia ou curso de seu interesse.</p>
+                        <a href="#" class="btn btn-whatsapp btn-full" id="btnWhatsContato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;fill:#fff;margin-right:6px"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 1.17 4.31L8.63 13a7 7 0 0 0-1.76 2.51l-1.58 1.58a2 2 0 0 0-.5 1.37c0 .24.07.47.15.7A2 2 0 0 1 6.69 19h15.14a2 2 0 0 1 2-1.72v-3a2 2 0 0 1 1.17-2"/></svg>Enviar mensagem no WhatsApp</a>
+                        <p style="font-size:.8rem;color:var(--text-dim);margin-top:1rem;">Número configurado em js/config.js</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <h3>Formulário de contato</h3>
+                        <p style="color:var(--text-dim);margin-bottom:1rem;">Não é necessário criar conta para entrar em contato.</p>
+                        <form id="formContato" class="contact-form" style="display:grid;gap:1rem;">
+                            <div class="form-group" style="display:grid;gap:.4rem;">
+                                <label for="contatoNome" style="font-size:.8rem;font-weight:700;color:var(--text-dim);">Nome</label>
+                                <input type="text" id="contatoNome" required placeholder="Seu nome" style="background:var(--card);border:1px solid var(--border);color:var(--text);padding:.7rem 1rem;border-radius:8px;font-size:.9rem;width:100%;">
+                            </div>
+                            <div class="form-group" style="display:grid;gap:.4rem;">
+                                <label for="contatoInteresse" style="font-size:.8rem;font-weight:700;color:var(--text-dim);">Tecnologia ou curso de interesse</label>
+                                <input type="text" id="contatoInteresse" placeholder="Ex: Python, Redes de Computadores, Cibersegurança..." style="background:var(--card);border:1px solid var(--border);color:var(--text);padding:.7rem 1rem;border-radius:8px;font-size:.9rem;width:100%;">
+                            </div>
+                            <div class="form-group" style="display:grid;gap:.4rem;">
+                                <label for="contatoMensagem" style="font-size:.8rem;font-weight:700;color:var(--text-dim);">Mensagem</label>
+                                <textarea id="contatoMensagem" rows="4" required placeholder="Conte um pouco sobre o que você busca..." style="background:var(--card);border:1px solid var(--border);color:var(--text);padding:.7rem 1rem;border-radius:8px;font-size:.9rem;width:100%;"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">Enviar pelo WhatsApp</button>
+                        </form>
+                        <div id="formStatus" style="margin-top:1rem;font-size:.9rem;color:var(--text-dim);min-height:1.2rem;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>marreiros.dev TechCatalog</h4>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="catalogo.html">Catálogo de tecnologias</a></li>
+                        <li><a href="cursos.html">Catálogo de cursos</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Fale conosco</h4>
+                    <ul>
+                        <li><a href="#" class="whatsapp-link" onclick="event.preventDefault(); TC_APP.whatsappLink('Olá! Acessei o catálogo marreiros.dev TechCatalog e gostaria de receber mais informações.'); return false;">Contato pelo WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>© <span id="ano"></span> marreiros.dev TechCatalog.</div>
+                <div>
+                    <a href="#" class="whatsapp-footer" onclick="event.preventDefault(); TC_APP.whatsappLink('Olá! Acessei o catálogo marreiros.dev TechCatalog e gostaria de receber mais informações.'); return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 1.17 4.31L8.63 13a7 7 0 0 0-1.76 2.51l-1.58 1.58a2 2 0 0 0-.5 1.37c0 .24.07.47.15.7A2 2 0 0 1 6.69 19h15.14a2 2 0 0 1 2-1.72v-3a2 2 0 0 1 1.17-2"/></svg>WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        (function () {
+            const { $, $$, whatsappLink } = window.TC_APP;
+
+            const ano = document.getElementById('ano');
+            if (ano) ano.textContent = new Date().getFullYear();
+
+            // Menu mobile
+            const btn = $('#mobileMenuBtn');
+            const menu = $('#mobileMenu');
+            if (btn && menu) {
+                btn.addEventListener('click', () => {
+                    const open = menu.classList.toggle('open');
+                    btn.setAttribute('aria-expanded', open);
+                });
+                $$('.mobile-menu .nav-link').forEach((a) => {
+                    a.addEventListener('click', () => {
+                        menu.classList.remove('open');
+                        btn.setAttribute('aria-expanded', 'false');
+                    });
+                });
+            }
+
+            // Botões WhatsApp
+            const cfg = window.TC_CONFIG && window.TC_CONFIG.whatsapp;
+            const numero = (cfg && cfg.number) || '5586995854963';
+
+            function abrirWhats(texto) {
+                whatsappLink(texto);
+            }
+
+            $('#btnWhatsHeader').addEventListener('click', (e) => {
+                e.preventDefault();
+                abrirWhats('Olá! Acessei o catálogo marreiros.dev TechCatalog e gostaria de receber mais informações.');
+            });
+
+            $('#btnWhatsContato').addEventListener('click', (e) => {
+                e.preventDefault();
+                abrirWhats('Olá! Acessei o catálogo marreiros.dev TechCatalog e gostaria de receber mais informações.');
+            });
+
+            // Formulário de contato -> WhatsApp
+            const form = $('#formContato');
+            const status = $('#formStatus');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const nome = $('#contatoNome').value.trim();
+                const interesse = $('#contatoInteresse').value.trim();
+                const mensagem = $('#contatoMensagem').value.trim();
+                const texto = `Olá! Meu nome é ${nome}.${interesse ? ` Tenho interesse em: ${interesse}.` : ''}${mensagem ? ` Mensagem: ${mensagem}` : ''}`;
+                status.textContent = 'Abrindo WhatsApp...';
+                setTimeout(() => {
+                    abrirWhats(texto);
+                    status.textContent = '';
+                }, 400);
+            });
+
+            // Pesquisa (abre catálogo com termo)
+            const searchInput = $('#searchInput');
+            if (searchInput) {
+                searchInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        const termo = searchInput.value.trim();
+                        if (termo) location.href = `catalogo.html?busca=${encodeURIComponent(termo)}`;
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
